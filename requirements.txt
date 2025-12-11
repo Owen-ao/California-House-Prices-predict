@@ -1,0 +1,6 @@
+Python 版本: 3.10.18
+pandas 版本: 2.3.3
+numpy 版本: 2.2.6
+matplotlib 版本: 3.9.1
+seaborn 版本: 0.13.2
+scikit-learn 版本: 1.7.2

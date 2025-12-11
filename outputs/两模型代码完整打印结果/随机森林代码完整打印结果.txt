@@ -1,0 +1,113 @@
+福尼亚州房价预测/src/模型1：随机森林.py' --wdir
+--数据类型、缺失值--
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 20640 entries, 0 to 20639
+Data columns (total 10 columns):
+ #   Column              Non-Null Count  Dtype
+---
+ 0   longitude           20640 non-null  float64
+ 1   latitude            20640 non-null  float64
+ 2   housing_median_age  20640 non-null  float64
+ 3   total_rooms         20640 non-null  float64
+ 4   total_bedrooms      20433 non-null  float64
+ 5   population          20640 non-null  float64
+ 6   households          20640 non-null  float64
+ 7   median_income       20640 non-null  float64
+ 8   median_house_value  20640 non-null  float64
+ 9   ocean_proximity     20640 non-null  object
+dtypes: float64(9), object(1)
+memory usage: 1.6+ MB
+None
+--统计描述--
+          longitude      latitude  ...  median_income  median_house_value
+count  20640.000000  20640.000000  ...   20640.000000        20640.000000
+mean    -119.569704     35.631861  ...       3.870671       206855.816909
+std        2.003532      2.135952  ...       1.899822       115395.615874
+min     -124.350000     32.540000  ...       0.499900        14999.000000
+25%     -121.800000     33.930000  ...       2.563400       119600.000000
+50%     -118.490000     34.260000  ...       3.534800       179700.000000
+75%     -118.010000     37.710000  ...       4.743250       264725.000000
+max     -114.310000     41.950000  ...      15.000100       500001.000000
+
+[8 rows x 9 columns]
+--类别分布--
+ocean_proximity
+<1H OCEAN     9136
+INLAND        6551
+NEAR OCEAN    2658
+NEAR BAY      2290
+ISLAND           5
+Name: count, dtype: int64
+--前五行样本--
+   longitude  latitude  ...  median_house_value  ocean_proximity
+0    -122.23     37.88  ...            452600.0         NEAR BAY
+1    -122.22     37.86  ...            358500.0         NEAR BAY
+2    -122.24     37.85  ...            352100.0         NEAR BAY
+3    -122.25     37.85  ...            341300.0         NEAR BAY
+4    -122.25     37.85  ...            342200.0         NEAR BAY
+
+[5 rows x 10 columns]
+
+--目标变量 MedHouseVal 分布统计--
+count     20640.00
+mean     206855.82
+std      115395.62
+min       14999.00
+25%      119600.00
+50%      179700.00
+75%      264725.00
+max      500001.00
+Name: median_house_value, dtype: float64
+
+初始训练RMSE: 45402.48061930908
+调参后的最优参数： {'model__max_depth': 20, 'model__max_features': 8, 'model__n_estimators': 500}
+调参后最佳 CV RMSE : 45,011.44
+
+==================================================
+          测试集最终评估指标
+==================================================
+RMSE  (根均方误差)      : 43,379.41 美元
+MAE   (平均绝对误差)    : 29,479.02 美元
+R²    (决定系数)        : 0.8035
+==================================================
+
+Top 15 最重要的特征：
+                       feature  importance
+0                median_income    0.328771
+1       ocean_proximity_INLAND    0.171526
+2     population_per_household    0.108875
+3                    longitude    0.081547
+4                     latitude    0.071347
+5            bedrooms_per_room    0.067750
+6           housing_median_age    0.041757
+7          rooms_per_household    0.039268
+8                  total_rooms    0.017543
+9               total_bedrooms    0.017423
+10                  population    0.017340
+11                  households    0.016379
+12   ocean_proximity_<1H OCEAN    0.012958
+13  ocean_proximity_NEAR OCEAN    0.004281
+14    ocean_proximity_NEAR BAY    0.002856
+
+前20个测试样本预测对比：
+        实际房价       预测房价       绝对误差  相对误差(%)
+0    62000.0   66550.67    4550.67     7.34
+1   101100.0  120390.53   19290.53    19.08
+2   372000.0  316413.93   55586.07    14.94
+3   258300.0  239205.19   19094.81     7.39
+4   112500.0  238031.69  125531.69   111.58
+5   397000.0  417485.09   20485.09     5.16
+6    97400.0  100325.54    2925.54     3.00
+7   251400.0  306729.46   55329.46    22.01
+8    94800.0  100448.05    5648.05     5.96
+9   166000.0  171702.73    5702.73     3.44
+10  198300.0  234148.43   35848.43    18.08
+11  170800.0  160987.86    9812.14     5.74
+12  402600.0  403066.85     466.85     0.12
+13  379800.0  362684.70   17115.30     4.51
+14  126600.0  119084.89    7515.11     5.94
+15   81800.0  112176.16   30376.16    37.13
+16  212500.0  227326.65   14826.65     6.98
+17  172700.0  181444.77    8744.77     5.06
+18  345400.0  316123.41   29276.59     8.48
+19  349000.0  365613.71   16613.71     4.76
